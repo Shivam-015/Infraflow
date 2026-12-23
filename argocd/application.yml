@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: 'https://github.com/saarvi35/infraflow-test.git'
+    repoURL: 'https://github.com/Shivam-015/Infraflow.git'
     targetRevision: main
     path: helm/infraflow-stack
     helm:

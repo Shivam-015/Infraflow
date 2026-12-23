@@ -1,12 +1,12 @@
 images:
-  djangoRepository: saarvi51/infraflow-app
-  nginxRepository: saarvi51/infraflow-nginx
+  djangoRepository: shivamgupta51/infraflow-app
+  nginxRepository: shivamgupta51/infraflow-nginx
   # Jenkins rewrites this line (sed) with the git short SHA after every build.
   tag: "latest"
   pullPolicy: IfNotPresent
 
 django:
-  replicas: 1
+  replicas: 2
   servicePort: 8000
   resources:
     requests:
@@ -17,7 +17,7 @@ django:
       memory: 512Mi
 
 nginx:
-  replicas: 1
+  replicas: 2
   servicePort: 80
 
 mysql:
