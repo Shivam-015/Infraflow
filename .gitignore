@@ -29,5 +29,5 @@ staticfiles/
 htmlcov/
 
 # Pytest
-.pytest_cache/*.swp
-*.swo
+.pytest_cache/
+data/

@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "infraflow-stack.name" . }}-nginx
+  labels:
+    {{- include "infraflow-stack.labels" . | nindent 4 }}
+data:
+  default.conf: |
+    upstream django_app {
+        server {{ include "infraflow-stack.name" . }}-django:{{ .Values.django.servicePort }};
+    }
+    server {
+        listen 80;
+        server_name _;
+        client_max_body_size 100M;
+        location /media/ {
+            alias /app/media/;
+        }
+        location / {
+            proxy_pass http://django_app;
+            # $http_host keeps the browser's port (e.g. localhost:8081) so the
+            # Django CSRF Origin check and OAuth redirect URIs match.
+            proxy_set_header Host $http_host;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+    }

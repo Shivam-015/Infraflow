@@ -1,25 +1,22 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: infraflow-app
+  name: infraflow-stack
   namespace: argocd
-  finalizers:
-    - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
   source:
-    repoURL: 'https://github.com/Shivam-015/Infraflow.git' 
-    targetRevision: HEAD
-    path: helm
+    repoURL: 'https://github.com/saarvi35/infraflow-test.git'
+    targetRevision: main
+    path: helm/infraflow-stack
     helm:
-      valueFiles:
-        - values.yaml                    
+      releaseName: infraflow
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: infraflow
   syncPolicy:
     automated:
-      prune: true                      
-      selfHeal: true                    
+      prune: true
+      selfHeal: true
     syncOptions:
-      - CreateNamespace=true     
+      - CreateNamespace=true
