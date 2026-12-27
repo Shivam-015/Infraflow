@@ -2,7 +2,7 @@ images:
   djangoRepository: shivamgupta51/infraflow-app
   nginxRepository: shivamgupta51/infraflow-nginx
   # Jenkins rewrites this line (sed) with the git short SHA after every build.
-  tag: "latest"
+  tag: "7a4f13f"
   pullPolicy: IfNotPresent
 
 django:
