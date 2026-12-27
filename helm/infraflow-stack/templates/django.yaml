@@ -80,7 +80,7 @@ spec:
             httpGet:
               path: /
               port: http
-            Seconds: 5
+            timeoutSeconds: 30
             periodSeconds: 5
             failureThreshold: 120
           readinessProbe:
