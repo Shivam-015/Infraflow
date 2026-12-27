@@ -65,7 +65,7 @@ spec:
             - -c
             - >-
               python manage.py migrate --noinput && python manage.py collectstatic --noinput &&
-              gunicorn --bind 0.0.0.0:8000 --workers 3 electronics_shop.wsgi:application
+              gunicorn --bind 0.0.0.0:8000 --workers 2 --threads 4 --timeout 120 electronics_shop.wsgi:application
           ports:
             - name: http
               containerPort: {{ .Values.django.servicePort }}
@@ -80,20 +80,20 @@ spec:
             httpGet:
               path: /
               port: http
-            timeoutSeconds: 5
+            Seconds: 5
             periodSeconds: 5
-            failureThreshold: 36
+            failureThreshold: 120
           readinessProbe:
             httpGet:
               path: /
               port: http
-            timeoutSeconds: 5
+            timeoutSeconds: 30
             periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /
               port: http
-            timeoutSeconds: 5
+            timeoutSeconds: 30
             periodSeconds: 20
           volumeMounts:
             - name: media
